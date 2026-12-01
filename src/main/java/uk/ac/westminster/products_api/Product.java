@@ -16,6 +16,9 @@ public class Product {
     }
 
     public void setPrice(double price) {
+        if (price < 0) {
+            throw new IllegalArgumentException("Price cannot be negative");
+        }
         this.price = price;
     }
 
@@ -27,4 +30,4 @@ public class Product {
     public Long getId() { return id; }
     public String getName() { return name; }
     public double getPrice() { return price; }
-}
+}
